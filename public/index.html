@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickClip</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>QuickClip</h1>
+      <p class="subtitle">Instant link sharing between devices</p>
+    </header>
+
+    <div id="status" class="status connecting">Connecting...</div>
+
+    <section class="room-section">
+      <div class="room-display">
+        <label>Your Room Code</label>
+        <div id="roomCode" class="code">---</div>
+        <button id="copyCode" class="btn-small">Copy</button>
+      </div>
+
+      <div class="room-join">
+        <label>Join a Room</label>
+        <div class="join-row">
+          <input type="text" id="joinInput" placeholder="Enter room code" maxlength="6">
+          <button id="joinBtn" class="btn">Join</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="link-section">
+      <label>Send a Link</label>
+      <div class="send-row">
+        <input type="url" id="linkInput" placeholder="https://example.com">
+        <button id="sendBtn" class="btn">Send</button>
+      </div>
+      <p id="linkError" class="error hidden">Please enter a valid URL</p>
+    </section>
+
+    <section class="links-section">
+      <h2>Received Links</h2>
+      <ul id="linkList"></ul>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
